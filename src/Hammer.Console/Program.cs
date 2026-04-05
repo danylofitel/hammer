@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Danylo Fitel
+
 using Hammer;
 
 using var shutdown = new CancellationTokenSource();

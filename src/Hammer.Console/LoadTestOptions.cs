@@ -1,4 +1,4 @@
-using System.Net.Http;
+// Copyright (c) 2026 Danylo Fitel
 
 namespace Hammer;
 

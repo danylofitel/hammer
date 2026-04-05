@@ -1,3 +1,5 @@
+// Copyright (c) Hammer. All rights reserved
+
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Globalization;
@@ -230,72 +232,72 @@ public static class LoadTestRunner
 
     private sealed class RunStatistics
     {
-        private readonly ConcurrentBag<double> latenciesMs = new();
-        private readonly ConcurrentBag<double> queueDelayMs = new();
-        private readonly ConcurrentDictionary<string, long> statusCodes = new(StringComparer.OrdinalIgnoreCase);
-        private long scheduled;
-        private long enqueued;
-        private long dropped;
-        private long started;
-        private long completed;
-        private long successes;
-        private long failures;
-        private int currentBacklog;
-        private int maxBacklog;
+        private readonly ConcurrentBag<double> _latenciesMs = new();
+        private readonly ConcurrentBag<double> _queueDelayMs = new();
+        private readonly ConcurrentDictionary<string, long> _statusCodes = new(StringComparer.OrdinalIgnoreCase);
+        private long _scheduled;
+        private long _enqueued;
+        private long _dropped;
+        private long _started;
+        private long _completed;
+        private long _successes;
+        private long _failures;
+        private int _currentBacklog;
+        private int _maxBacklog;
 
-        public long Scheduled => Interlocked.Read(ref scheduled);
-        public long Enqueued => Interlocked.Read(ref enqueued);
-        public long Dropped => Interlocked.Read(ref dropped);
-        public long Started => Interlocked.Read(ref started);
-        public long Completed => Interlocked.Read(ref completed);
-        public long Successes => Interlocked.Read(ref successes);
-        public long Failures => Interlocked.Read(ref failures);
-        public int MaxBacklog => Volatile.Read(ref maxBacklog);
-        public IReadOnlyCollection<double> LatenciesMs => latenciesMs;
-        public IReadOnlyCollection<double> QueueDelayMs => queueDelayMs;
-        public IReadOnlyDictionary<string, long> StatusCodes => statusCodes;
+        public long Scheduled => Interlocked.Read(ref _scheduled);
+        public long Enqueued => Interlocked.Read(ref _enqueued);
+        public long Dropped => Interlocked.Read(ref _dropped);
+        public long Started => Interlocked.Read(ref _started);
+        public long Completed => Interlocked.Read(ref _completed);
+        public long Successes => Interlocked.Read(ref _successes);
+        public long Failures => Interlocked.Read(ref _failures);
+        public int MaxBacklog => Volatile.Read(ref _maxBacklog);
+        public IReadOnlyCollection<double> LatenciesMs => _latenciesMs;
+        public IReadOnlyCollection<double> QueueDelayMs => _queueDelayMs;
+        public IReadOnlyDictionary<string, long> StatusCodes => _statusCodes;
 
         public void RecordScheduled()
         {
-            Interlocked.Increment(ref scheduled);
+            Interlocked.Increment(ref _scheduled);
         }
 
         public void RecordEnqueued()
         {
-            Interlocked.Increment(ref enqueued);
-            var backlog = Interlocked.Increment(ref currentBacklog);
+            Interlocked.Increment(ref _enqueued);
+            var backlog = Interlocked.Increment(ref _currentBacklog);
             UpdateMaxBacklog(backlog);
         }
 
         public void RecordDropped()
         {
-            Interlocked.Increment(ref dropped);
+            Interlocked.Increment(ref _dropped);
         }
 
         public void RecordStarted(TimeSpan queueDelay)
         {
-            Interlocked.Increment(ref started);
-            queueDelayMs.Add(Math.Round(queueDelay.TotalMilliseconds, 2));
-            var backlog = Interlocked.Decrement(ref currentBacklog);
+            Interlocked.Increment(ref _started);
+            _queueDelayMs.Add(Math.Round(queueDelay.TotalMilliseconds, 2));
+            var backlog = Interlocked.Decrement(ref _currentBacklog);
             if (backlog < 0)
             {
-                Interlocked.Exchange(ref currentBacklog, 0);
+                Interlocked.Exchange(ref _currentBacklog, 0);
             }
         }
 
         public void RecordCompleted(bool success, string statusCode, TimeSpan latency)
         {
-            Interlocked.Increment(ref completed);
-            latenciesMs.Add(Math.Round(latency.TotalMilliseconds, 2));
-            statusCodes.AddOrUpdate(statusCode, 1, static (_, current) => current + 1);
+            Interlocked.Increment(ref _completed);
+            _latenciesMs.Add(Math.Round(latency.TotalMilliseconds, 2));
+            _statusCodes.AddOrUpdate(statusCode, 1, static (_, current) => current + 1);
 
             if (success)
             {
-                Interlocked.Increment(ref successes);
+                Interlocked.Increment(ref _successes);
             }
             else
             {
-                Interlocked.Increment(ref failures);
+                Interlocked.Increment(ref _failures);
             }
         }
 
@@ -303,13 +305,13 @@ public static class LoadTestRunner
         {
             while (true)
             {
-                var observedMax = Volatile.Read(ref maxBacklog);
+                var observedMax = Volatile.Read(ref _maxBacklog);
                 if (backlog <= observedMax)
                 {
                     return;
                 }
 
-                if (Interlocked.CompareExchange(ref maxBacklog, backlog, observedMax) == observedMax)
+                if (Interlocked.CompareExchange(ref _maxBacklog, backlog, observedMax) == observedMax)
                 {
                     return;
                 }

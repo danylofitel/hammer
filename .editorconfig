@@ -1,6 +1,10 @@
 root = true
 
 [*]
+
+# File header
+file_header_template = Copyright (c) 2026 Danylo Fitel
+
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true

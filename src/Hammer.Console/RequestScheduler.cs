@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Danylo Fitel
+
 namespace Hammer;
 
 public static class RequestScheduler
