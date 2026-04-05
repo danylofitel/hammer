@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hammer.Console/Hammer.Console.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Hammer.Console.Tests/Hammer.Console.Tests.csproj" />
+  </Folder>
+</Solution>

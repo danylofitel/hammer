@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Hammer.Console",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build Hammer.Console",
+      "program": "${workspaceFolder}/src/Hammer.Console/bin/Debug/net10.0/Hammer.Console.dll",
+      "args": [
+        "--url",
+        "https://example.com/api/endpoint",
+        "--method",
+        "GET",
+        "--target-rps",
+        "100",
+        "--duration",
+        "00:01:00",
+        "--consumers",
+        "32",
+        "--max-backlog",
+        "256",
+        "--timeout",
+        "00:00:30"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

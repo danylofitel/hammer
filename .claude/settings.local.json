@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mv src/LoadTesting.Console src/Hammer.Console)",
+      "Bash(mv src/Hammer.Console/LoadTesting.Console.csproj src/Hammer.Console/Hammer.Console.csproj)",
+      "Bash(mv test/LoadTesting.Console.Tests test/Hammer.Console.Tests)",
+      "Bash(mv test/Hammer.Console.Tests/LoadTesting.Console.Tests.csproj test/Hammer.Console.Tests/Hammer.Console.Tests.csproj)",
+      "Bash(mv LoadTesting.slnx Hammer.slnx)",
+      "Bash(powershell -Command \"Move-Item 'src/LoadTesting.Console' 'src/Hammer.Console' -ErrorAction Stop\")",
+      "Bash(powershell -Command \"Rename-Item 'src/Hammer.Console/LoadTesting.Console.csproj' 'Hammer.Console.csproj' -ErrorAction Stop; Move-Item 'test/LoadTesting.Console.Tests' 'test/Hammer.Console.Tests' -ErrorAction Stop; Rename-Item 'test/Hammer.Console.Tests/LoadTesting.Console.Tests.csproj' 'Hammer.Console.Tests.csproj' -ErrorAction Stop; Rename-Item 'LoadTesting.slnx' 'Hammer.slnx' -ErrorAction Stop; Write-Host 'ok'\")",
+      "Bash(powershell -Command ':*)",
+      "Bash(dotnet build:*)"
+    ]
+  }
+}
